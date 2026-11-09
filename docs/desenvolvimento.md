@@ -27,6 +27,8 @@ Os registros de cada execução são publicados como artefatos do workflow por 1
 
 Após a primeira execução do workflow, configurar no GitHub uma regra para main que exija PR, resolução das conversas e os dois checks Validação (Python 3.10) e Validação (Python 3.12). Não exigir aprovação de outro usuário enquanto houver apenas um colaborador, para evitar bloquear o projeto. A disponibilidade e a aplicação dessa regra precisam ser verificadas na conta e no plano do repositório; o arquivo de workflow sozinho não bloqueia merges.
 
+Na configuração atual deste repositório privado, o GitHub retornou HTTP 403 ao tentar aplicar a proteção: o recurso exige GitHub Pro ou um repositório público. O projeto permanece privado. Portanto, os checks do CI são executados e ficam visíveis no PR, mas sua aprovação ainda precisa ser conferida pelo responsável antes do merge; não há bloqueio automático aplicado à main.
+
 Não haverá deploy de produção nesta etapa: a prova de conceito ainda é local. O CI entrega testes e registros verificáveis; publicação de uma aplicação será definida quando houver ambiente e escopo próprios.
 
 ## Fontes da configuração
