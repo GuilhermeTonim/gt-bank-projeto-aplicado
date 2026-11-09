@@ -1,0 +1,20 @@
+GT BANK | R02 | EXECUÇÃO REAL DOS SERVIÇOS
+Coleta: 2026-11-08T23:29:20-03:00
+Python 3.12.14 | Darwin
+Três processos CLI; dados temporários e sintéticos.
+
+PROCESSO provider | PID 19264
+python3 gtbank.py provider --port 58665 ...
+GET http://127.0.0.1:58665/health
+HTTP 200 {"service": "provider", "status": "ok"}
+
+PROCESSO legacy | PID 19265
+python3 gtbank.py legacy --port 58666 ...
+GET http://127.0.0.1:58666/health
+HTTP 200 {"service": "legacy", "status": "ok"}
+
+PROCESSO api | PID 19266
+python3 gtbank.py api --port 58667 ...
+GET http://127.0.0.1:58667/health
+HTTP 200 {"service": "api", "status": "ok"}
+

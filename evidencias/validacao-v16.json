@@ -1,0 +1,80 @@
+{
+  "reviewed_at": "2026-11-08T23:29:21-03:00",
+  "openapi": "3.0.3",
+  "das_sections": [
+    "## Componentes e responsabilidades",
+    "## Fluxo e concorrência",
+    "## Estados",
+    "## Contratos",
+    "## Decisões e consequências"
+  ],
+  "files": {
+    "gtbank.py": "2e274f427050b6cddb03b616d8cbedc2910298a41ba7676c291c0bb4651f58c1",
+    "test_sprint1.py": "e837735bccacd3f44520e92886562a70ab246cd38ed4b5f542b8b27acd5db136",
+    "docs/DAS-inicial.md": "08c92ac8ff9f78ad925b2a9aeec68472fe050531c2eaf324270f3e2e9350165c",
+    "docs/contrato-api.json": "9f324048603711d5267ad284c60cad03611017bd0ab344fae1aac6170a2046ab"
+  },
+  "tests": {
+    "executed_at_utc": "2026-11-09T02:29:21.347460+00:00",
+    "python": "3.12.14",
+    "platform": "Darwin",
+    "tests": 10,
+    "failures": 0,
+    "errors": 0,
+    "passed": 10,
+    "cases": [
+      {
+        "test": "test_01_services_and_flow",
+        "result": "PASS",
+        "duration_ms": 69.16
+      },
+      {
+        "test": "test_02_ten_replays_one_write",
+        "result": "PASS",
+        "duration_ms": 37.38
+      },
+      {
+        "test": "test_03_changed_content_conflict",
+        "result": "PASS",
+        "duration_ms": 40.03
+      },
+      {
+        "test": "test_04_concurrent_two_instances",
+        "result": "PASS",
+        "duration_ms": 76.91
+      },
+      {
+        "test": "test_05_replay_after_api_restart",
+        "result": "PASS",
+        "duration_ms": 58.38
+      },
+      {
+        "test": "test_06_key_required",
+        "result": "PASS",
+        "duration_ms": 48.92
+      },
+      {
+        "test": "test_07_invalid_payload",
+        "result": "PASS",
+        "duration_ms": 38.14
+      },
+      {
+        "test": "test_08_provider_rejection",
+        "result": "PASS",
+        "duration_ms": 49.76
+      },
+      {
+        "test": "test_09_customer_isolation",
+        "result": "PASS",
+        "duration_ms": 64.04
+      },
+      {
+        "test": "test_10_dependency_outage_pending",
+        "result": "PASS",
+        "duration_ms": 51.26
+      }
+    ],
+    "scope": "Sprint 1 R01 R02 R03; não corresponde à campanha final de 50 execuções"
+  },
+  "scope": "R01 R02 R03; H2–H5 ainda não validadas"
+}

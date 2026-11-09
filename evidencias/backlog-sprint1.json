@@ -1,0 +1,266 @@
+{
+  "requirements": [
+    {
+      "id": "R01",
+      "name": "Definir a arquitetura e os contratos",
+      "hypothesis": "H1–H5",
+      "start": 1,
+      "end": 2,
+      "sprint": 1,
+      "dependency": "—",
+      "acceptance": "DAS inicial com componentes, fluxo, estados do pedido e decisões de tratamento de falhas."
+    },
+    {
+      "id": "R02",
+      "name": "Preparar o ambiente e os simuladores",
+      "hypothesis": "Base",
+      "start": 3,
+      "end": 4,
+      "sprint": 1,
+      "dependency": "R01",
+      "acceptance": "API local, armazenamento de pedidos e simuladores do fornecedor e do legado executados por comandos documentados."
+    },
+    {
+      "id": "R03",
+      "name": "Implementar a idempotência",
+      "hypothesis": "H1",
+      "start": 5,
+      "end": 6,
+      "sprint": 1,
+      "dependency": "R02",
+      "acceptance": "O reenvio da mesma chave e conteúdo não produz nova alteração. O uso da mesma chave com outro conteúdo é rejeitado."
+    },
+    {
+      "id": "R04",
+      "name": "Registrar e recuperar pedidos",
+      "hypothesis": "H2",
+      "start": 8,
+      "end": 9,
+      "sprint": 2,
+      "dependency": "R03",
+      "acceptance": "O pedido mantém seu estado após interrupção. A recuperação confere o resultado no legado antes de repetir uma gravação incerta."
+    },
+    {
+      "id": "R05",
+      "name": "Limitar espera e tentativas",
+      "hypothesis": "H3",
+      "start": 12,
+      "end": 13,
+      "sprint": 2,
+      "dependency": "R07",
+      "acceptance": "Limites configuráveis e tentativas apenas em operações seguras. Falhas esgotadas mantêm um estado consultável, sem confirmação indevida."
+    },
+    {
+      "id": "R06",
+      "name": "Correlacionar os registros",
+      "hypothesis": "H4",
+      "start": 10,
+      "end": 10,
+      "sprint": 2,
+      "dependency": "R04",
+      "acceptance": "Um identificador permite acompanhar o pedido na API e nos simuladores, sem registrar o endereço completo nos logs."
+    },
+    {
+      "id": "R07",
+      "name": "Isolar a integração com o legado",
+      "hypothesis": "H5",
+      "start": 11,
+      "end": 11,
+      "sprint": 2,
+      "dependency": "R06",
+      "acceptance": "A troca entre duas versões do legado simulado exige ajuste apenas no adaptador e preserva o contrato externo da API."
+    },
+    {
+      "id": "R08",
+      "name": "Automatizar os cinco cenários",
+      "hypothesis": "H1–H5",
+      "start": 15,
+      "end": 16,
+      "sprint": 3,
+      "dependency": "R03–R07",
+      "acceptance": "Roteiros reproduzíveis com preparação dos dados, falha simulada, resultado esperado e coleta de evidências por execução."
+    },
+    {
+      "id": "R09",
+      "name": "Executar e analisar os 50 testes",
+      "hypothesis": "H1–H5",
+      "start": 17,
+      "end": 18,
+      "sprint": 3,
+      "dependency": "R08",
+      "acceptance": "Dez execuções de cada cenário, com estado inicial restaurado entre elas e resultado esperado atendido nas 50 execuções."
+    },
+    {
+      "id": "R10",
+      "name": "Consolidar o DAS e a demonstração",
+      "hypothesis": "Entrega",
+      "start": 19,
+      "end": 20,
+      "sprint": 3,
+      "dependency": "R09",
+      "acceptance": "DAS final, decisões justificadas, instruções de execução e demonstração coerentes com a prova de conceito e os resultados obtidos."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "R01",
+      "name": "Definir a arquitetura e os contratos",
+      "hypothesis": "H1–H5",
+      "start": 1,
+      "end": 2,
+      "sprint": 1,
+      "dependency": "—",
+      "acceptance": "DAS inicial com componentes, fluxo, estados do pedido e decisões de tratamento de falhas.",
+      "kind": "Requisito",
+      "status": "Concluído",
+      "verified_on": "2026-11-08"
+    },
+    {
+      "id": "R02",
+      "name": "Preparar o ambiente e os simuladores",
+      "hypothesis": "Base",
+      "start": 3,
+      "end": 4,
+      "sprint": 1,
+      "dependency": "R01",
+      "acceptance": "API local, armazenamento de pedidos e simuladores do fornecedor e do legado executados por comandos documentados.",
+      "kind": "Requisito",
+      "status": "Concluído",
+      "verified_on": "2026-11-08"
+    },
+    {
+      "id": "R03",
+      "name": "Implementar a idempotência",
+      "hypothesis": "H1",
+      "start": 5,
+      "end": 6,
+      "sprint": 1,
+      "dependency": "R02",
+      "acceptance": "O reenvio da mesma chave e conteúdo não produz nova alteração. O uso da mesma chave com outro conteúdo é rejeitado.",
+      "kind": "Requisito",
+      "status": "Concluído",
+      "verified_on": "2026-11-08"
+    },
+    {
+      "id": "M1",
+      "name": "Revisão da Sprint 1",
+      "start": 7,
+      "end": 7,
+      "sprint": 1,
+      "kind": "Marco",
+      "dependency": "R03",
+      "status": "Concluído",
+      "hypothesis": "",
+      "acceptance": "Rever a arquitetura, o ambiente e a idempotência; registrar ajustes para a Sprint 2.",
+      "verified_on": "2026-11-08"
+    },
+    {
+      "id": "R04",
+      "name": "Registrar e recuperar pedidos",
+      "hypothesis": "H2",
+      "start": 8,
+      "end": 9,
+      "sprint": 2,
+      "dependency": "R03",
+      "acceptance": "O pedido mantém seu estado após interrupção. A recuperação confere o resultado no legado antes de repetir uma gravação incerta.",
+      "kind": "Requisito",
+      "status": "Planejado"
+    },
+    {
+      "id": "R06",
+      "name": "Correlacionar os registros",
+      "hypothesis": "H4",
+      "start": 10,
+      "end": 10,
+      "sprint": 2,
+      "dependency": "R04",
+      "acceptance": "Um identificador permite acompanhar o pedido na API e nos simuladores, sem registrar o endereço completo nos logs.",
+      "kind": "Requisito",
+      "status": "Planejado"
+    },
+    {
+      "id": "R07",
+      "name": "Isolar a integração com o legado",
+      "hypothesis": "H5",
+      "start": 11,
+      "end": 11,
+      "sprint": 2,
+      "dependency": "R06",
+      "acceptance": "A troca entre duas versões do legado simulado exige ajuste apenas no adaptador e preserva o contrato externo da API.",
+      "kind": "Requisito",
+      "status": "Planejado"
+    },
+    {
+      "id": "R05",
+      "name": "Limitar espera e tentativas",
+      "hypothesis": "H3",
+      "start": 12,
+      "end": 13,
+      "sprint": 2,
+      "dependency": "R07",
+      "acceptance": "Limites configuráveis e tentativas apenas em operações seguras. Falhas esgotadas mantêm um estado consultável, sem confirmação indevida.",
+      "kind": "Requisito",
+      "status": "Planejado"
+    },
+    {
+      "id": "M2",
+      "name": "Revisão da Sprint 2",
+      "start": 14,
+      "end": 14,
+      "sprint": 2,
+      "kind": "Marco",
+      "dependency": "R05",
+      "status": "Planejado",
+      "hypothesis": "",
+      "acceptance": "Demonstrar o fluxo integrado, revisar pendências e preparar a validação final."
+    },
+    {
+      "id": "R08",
+      "name": "Automatizar os cinco cenários",
+      "hypothesis": "H1–H5",
+      "start": 15,
+      "end": 16,
+      "sprint": 3,
+      "dependency": "R03–R07",
+      "acceptance": "Roteiros reproduzíveis com preparação dos dados, falha simulada, resultado esperado e coleta de evidências por execução.",
+      "kind": "Requisito",
+      "status": "Planejado"
+    },
+    {
+      "id": "R09",
+      "name": "Executar e analisar os 50 testes",
+      "hypothesis": "H1–H5",
+      "start": 17,
+      "end": 18,
+      "sprint": 3,
+      "dependency": "R08",
+      "acceptance": "Dez execuções de cada cenário, com estado inicial restaurado entre elas e resultado esperado atendido nas 50 execuções.",
+      "kind": "Requisito",
+      "status": "Planejado"
+    },
+    {
+      "id": "R10",
+      "name": "Consolidar o DAS e a demonstração",
+      "hypothesis": "Entrega",
+      "start": 19,
+      "end": 20,
+      "sprint": 3,
+      "dependency": "R09",
+      "acceptance": "DAS final, decisões justificadas, instruções de execução e demonstração coerentes com a prova de conceito e os resultados obtidos.",
+      "kind": "Requisito",
+      "status": "Planejado"
+    },
+    {
+      "id": "M3",
+      "name": "Revisão da Sprint 3",
+      "start": 21,
+      "end": 21,
+      "sprint": 3,
+      "kind": "Marco",
+      "dependency": "R10",
+      "status": "Planejado",
+      "hypothesis": "",
+      "acceptance": "Conferir as evidências, fechar o DAS e registrar os resultados e as lições da execução."
+    }
+  ]
+}

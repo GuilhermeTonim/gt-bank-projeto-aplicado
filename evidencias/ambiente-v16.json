@@ -1,0 +1,78 @@
+{
+  "started_at": "2026-11-08T23:29:20-03:00",
+  "collected_at": "2026-11-08T23:29:21-03:00",
+  "services": [
+    {
+      "role": "provider",
+      "pid": 19264,
+      "command": [
+        "/Users/tonim/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "gtbank.py",
+        "provider",
+        "--port",
+        "58665",
+        "--data",
+        "/var/folders/2s/psnqyt712f9dpnr5cqz2_6br0000gn/T/gtbank-sprint1-xztg6rnd",
+        "--provider",
+        "http://127.0.0.1:58665",
+        "--legacy",
+        "http://127.0.0.1:58666"
+      ],
+      "url": "http://127.0.0.1:58665/health",
+      "status": 200,
+      "body": {
+        "service": "provider",
+        "status": "ok"
+      },
+      "collected_at": "2026-11-08T23:29:21-03:00"
+    },
+    {
+      "role": "legacy",
+      "pid": 19265,
+      "command": [
+        "/Users/tonim/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "gtbank.py",
+        "legacy",
+        "--port",
+        "58666",
+        "--data",
+        "/var/folders/2s/psnqyt712f9dpnr5cqz2_6br0000gn/T/gtbank-sprint1-xztg6rnd",
+        "--provider",
+        "http://127.0.0.1:58665",
+        "--legacy",
+        "http://127.0.0.1:58666"
+      ],
+      "url": "http://127.0.0.1:58666/health",
+      "status": 200,
+      "body": {
+        "service": "legacy",
+        "status": "ok"
+      },
+      "collected_at": "2026-11-08T23:29:21-03:00"
+    },
+    {
+      "role": "api",
+      "pid": 19266,
+      "command": [
+        "/Users/tonim/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "gtbank.py",
+        "api",
+        "--port",
+        "58667",
+        "--data",
+        "/var/folders/2s/psnqyt712f9dpnr5cqz2_6br0000gn/T/gtbank-sprint1-xztg6rnd",
+        "--provider",
+        "http://127.0.0.1:58665",
+        "--legacy",
+        "http://127.0.0.1:58666"
+      ],
+      "url": "http://127.0.0.1:58667/health",
+      "status": 200,
+      "body": {
+        "service": "api",
+        "status": "ok"
+      },
+      "collected_at": "2026-11-08T23:29:21-03:00"
+    }
+  ]
+}

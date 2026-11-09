@@ -1,0 +1,17 @@
+GT BANK | R03 | REQUISIÇÕES HTTP REAIS
+Coleta: 2026-11-08T23:29:21-03:00
+Cliente sintético | Idempotency-Key: entrega-v16
+
+PRIMEIRO PEDIDO | POST | HTTP 200
+{"request_id": "41eb0e96-2a6c-4500-a419-e1cddd0b1518", "state": "CONFIRMED"}
+
+REENVIO IDÊNTICO | POST | HTTP 200
+{"request_id": "41eb0e96-2a6c-4500-a419-e1cddd0b1518", "state": "CONFIRMED"}
+
+OUTRO CONTEÚDO | POST | HTTP 409
+{"error": "idempotency_conflict"}
+
+CONTADOR DO LEGADO | GET | HTTP 200
+{"writes": 1}
+
+ACEITE: mesmo request_id no reenvio; conflito 409; writes = 1.

@@ -1,0 +1,13 @@
+GT BANK | R02 | RESULTADO DA DISPONIBILIDADE
+Coleta: 2026-11-08T23:29:21-03:00
+
+GET http://127.0.0.1:58665/health
+HTTP 200 {"service": "provider", "status": "ok"}
+
+GET http://127.0.0.1:58666/health
+HTTP 200 {"service": "legacy", "status": "ok"}
+
+GET http://127.0.0.1:58667/health
+HTTP 200 {"service": "api", "status": "ok"}
+
+ACEITE: 3/3 serviços responderam HTTP 200 e status ok.

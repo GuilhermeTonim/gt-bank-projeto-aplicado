@@ -1,0 +1,80 @@
+[
+  {
+    "step": "primeiro pedido",
+    "method": "POST",
+    "url": "http://127.0.0.1:58667/v1/customers/cliente-sintetico/address-requests",
+    "headers": {
+      "Idempotency-Key": "entrega-v16"
+    },
+    "payload": {
+      "address": {
+        "street": "Rua Sintetica",
+        "number": "100",
+        "city": "Cidade Teste",
+        "state": "MG",
+        "postal_code": "38400001"
+      }
+    },
+    "status": 200,
+    "response": {
+      "request_id": "41eb0e96-2a6c-4500-a419-e1cddd0b1518",
+      "state": "CONFIRMED"
+    },
+    "at": "2026-11-08T23:29:21-03:00"
+  },
+  {
+    "step": "reenvio idêntico",
+    "method": "POST",
+    "url": "http://127.0.0.1:58667/v1/customers/cliente-sintetico/address-requests",
+    "headers": {
+      "Idempotency-Key": "entrega-v16"
+    },
+    "payload": {
+      "address": {
+        "street": "Rua Sintetica",
+        "number": "100",
+        "city": "Cidade Teste",
+        "state": "MG",
+        "postal_code": "38400001"
+      }
+    },
+    "status": 200,
+    "response": {
+      "request_id": "41eb0e96-2a6c-4500-a419-e1cddd0b1518",
+      "state": "CONFIRMED"
+    },
+    "at": "2026-11-08T23:29:21-03:00"
+  },
+  {
+    "step": "outro conteúdo",
+    "method": "POST",
+    "url": "http://127.0.0.1:58667/v1/customers/cliente-sintetico/address-requests",
+    "headers": {
+      "Idempotency-Key": "entrega-v16"
+    },
+    "payload": {
+      "address": {
+        "street": "Rua Sintetica",
+        "number": "200",
+        "city": "Cidade Teste",
+        "state": "MG",
+        "postal_code": "38400001"
+      }
+    },
+    "status": 409,
+    "response": {
+      "error": "idempotency_conflict"
+    },
+    "at": "2026-11-08T23:29:21-03:00"
+  },
+  {
+    "step": "contador do legado",
+    "method": "GET",
+    "url": "http://127.0.0.1:58666/metrics",
+    "status": 200,
+    "response": {
+      "writes": 1
+    },
+    "at": "2026-11-08T23:29:21-03:00"
+  }
+]

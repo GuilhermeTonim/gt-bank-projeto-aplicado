@@ -1,0 +1,22 @@
+GT BANK | R03 | SAÍDA REAL DA SUÍTE
+Comando: python3 test_sprint1.py
+Coleta: 2026-11-08T23:29:21-03:00
+
+test_01_services_and_flow (__main__.Sprint1.test_01_services_and_flow) ... ok
+test_02_ten_replays_one_write (__main__.Sprint1.test_02_ten_replays_one_write) ... ok
+test_03_changed_content_conflict (__main__.Sprint1.test_03_changed_content_conflict) ... ok
+test_04_concurrent_two_instances (__main__.Sprint1.test_04_concurrent_two_instances) ... ok
+test_05_replay_after_api_restart (__main__.Sprint1.test_05_replay_after_api_restart) ... ok
+test_06_key_required (__main__.Sprint1.test_06_key_required) ... ok
+test_07_invalid_payload (__main__.Sprint1.test_07_invalid_payload) ... ok
+test_08_provider_rejection (__main__.Sprint1.test_08_provider_rejection) ... ok
+test_09_customer_isolation (__main__.Sprint1.test_09_customer_isolation) ... ok
+test_10_dependency_outage_pending (__main__.Sprint1.test_10_dependency_outage_pending) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.534s
+
+OK
+
+Execução local; 10 casos, sem falhas ou erros.
+A campanha H1–H5 de 50 execuções continua na Sprint 3.

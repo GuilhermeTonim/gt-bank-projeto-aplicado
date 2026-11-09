@@ -1,0 +1,70 @@
+[
+  {
+    "step": "health provider",
+    "response": [
+      200,
+      {
+        "service": "provider",
+        "status": "ok"
+      }
+    ]
+  },
+  {
+    "step": "health legacy",
+    "response": [
+      200,
+      {
+        "service": "legacy",
+        "status": "ok"
+      }
+    ]
+  },
+  {
+    "step": "health api",
+    "response": [
+      200,
+      {
+        "service": "api",
+        "status": "ok"
+      }
+    ]
+  },
+  {
+    "step": "primeiro pedido",
+    "response": [
+      200,
+      {
+        "request_id": "06825185-4bf3-40d9-a712-6a67b713d652",
+        "state": "CONFIRMED"
+      }
+    ]
+  },
+  {
+    "step": "reenvio idêntico",
+    "response": [
+      200,
+      {
+        "request_id": "06825185-4bf3-40d9-a712-6a67b713d652",
+        "state": "CONFIRMED"
+      }
+    ]
+  },
+  {
+    "step": "mesma chave com outro conteúdo",
+    "response": [
+      409,
+      {
+        "error": "idempotency_conflict"
+      }
+    ]
+  },
+  {
+    "step": "efeitos no legado",
+    "response": [
+      200,
+      {
+        "writes": 1
+      }
+    ]
+  }
+]
