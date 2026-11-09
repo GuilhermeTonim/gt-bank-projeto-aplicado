@@ -1,3 +1,19 @@
+# GT Bank
+
+Projeto aplicado de Arquitetura de Software e Soluções. A base importada é a entrega Sprint 1 v16, com R01–R03 implementados. Consulte [o fluxo de desenvolvimento](docs/desenvolvimento.md), [o backlog](docs/backlog.md) e [o DAS](docs/DAS-inicial.md).
+
+## Validação para desenvolvimento e PR
+
+```sh
+python3 scripts/check.py
+```
+
+O comando executa a demonstração e os dez testes HTTP em uma cópia temporária. Os registros ficam em artifacts/ci, sem substituir as evidências acadêmicas da entrega importada. O GitHub Actions executa a mesma validação nos PRs e em main.
+
+## Base acadêmica preservada
+
+As instruções abaixo descrevem a entrega original. Para o trabalho contínuo, prefira o comando scripts/check.py acima. Os comandos antigos de coleta escrevem em evidencias/ e devem ser usados em uma cópia, quando for necessário reproduzir aquela entrega.
+
 # GT Bank Sprint 1
 
 Prova de conceito de atualização de endereço. R01 arquitetura e contratos, R02 ambiente local e simuladores, R03 idempotência. Execução verificada em 08/11/2026 com Python 3.12.14. Requer Python 3.10 ou superior e apenas a biblioteca padrão.
