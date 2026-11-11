@@ -8,7 +8,11 @@ Projeto aplicado de Arquitetura de Software e Soluções. A base importada é a 
 python3 scripts/check.py
 ```
 
-O comando executa a demonstração e os dez testes HTTP em uma cópia temporária. Os registros ficam em artifacts/ci, sem substituir as evidências acadêmicas da entrega importada. O GitHub Actions executa a mesma validação nos PRs e em main.
+O comando executa as demonstrações e os 30 testes HTTP (10 da Sprint 1 e 20 da Sprint 2) em uma cópia temporária. Os registros ficam em artifacts/ci, sem substituir as evidências acadêmicas da entrega importada. O GitHub Actions executa a mesma validação nos PRs e em main.
+
+## Sprint 2
+
+R04–R07 acrescentam recuperação explícita de pedidos persistidos, eventos correlacionados sem endereço, adaptadores para duas versões do legado e uma política configurável de espera e tentativas seguras. Consulte [o DAS da Sprint 2](docs/DAS-sprint2.md) para uso, critérios, decisões e limites. Os resultados novos são guardados em artifacts/ci/<execução>/sprint-2. R08–R10 e a campanha final de 50 execuções permanecem na Sprint 3.
 
 ## Base acadêmica preservada
 

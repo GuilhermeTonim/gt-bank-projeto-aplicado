@@ -11,7 +11,8 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "artifacts" / "ci" / datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
-SOURCES = ["gtbank.py", "test_sprint1.py", "demo.py", "validar_entrega.py"]
+SOURCES = ["gtbank.py", "resilience.py", "test_sprint1.py", "test_sprint2.py",
+           "demo.py", "validar_entrega.py", "demo_sprint2.py"]
 
 def main():
     OUTPUT.mkdir(parents=True, exist_ok=False)
@@ -39,17 +40,22 @@ def main():
             shutil.copy2(ROOT / name, work / name)
         shutil.copytree(ROOT / "docs", work / "docs")
         (work / "evidencias").mkdir()
-        result = subprocess.run(
-            [sys.executable, "validar_entrega.py"], cwd=work,
-            capture_output=True, text=True, encoding="utf-8",
-        )
-        (OUTPUT / "console.log").write_text(result.stdout + result.stderr, encoding="utf-8")
-        for source in (work / "evidencias").iterdir():
+        results = []
+        for script in ("validar_entrega.py", "test_sprint2.py", "demo_sprint2.py"):
+            result = subprocess.run([sys.executable, script], cwd=work,
+                capture_output=True, text=True, encoding="utf-8", timeout=120)
+            results.append(result)
+            print(result.stdout, end="")
+            print(result.stderr, end="", file=sys.stderr)
+            if result.returncode:
+                break
+        (OUTPUT / "console.log").write_text("\n".join(r.stdout + r.stderr for r in results), encoding="utf-8")
+        for source in (work / "evidencias").rglob("*"):
             if source.is_file():
-                shutil.copy2(source, OUTPUT / source.name)
-        print(result.stdout, end="")
-        print(result.stderr, end="", file=sys.stderr)
-        return result.returncode
+                target = OUTPUT / source.relative_to(work / "evidencias")
+                target.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(source, target)
+        return results[-1].returncode
 
 if __name__ == "__main__":
     raise SystemExit(main())
