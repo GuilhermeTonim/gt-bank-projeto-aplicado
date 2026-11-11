@@ -227,8 +227,14 @@ class Sprint2(unittest.TestCase):
     def test_R06_02_logs_exclude_payload_customer_and_key(self):
         self.post(key="secret-idempotency-fixture")
         encoded = self.events.read_text()
+        # Um UUID aleatório pode conter por coincidência o número "100".
+        # O identificador é verificado separadamente; os demais campos não
+        # podem conter nenhum valor do endereço, cliente ou chave.
+        without_ids = json.dumps([{key: value for key, value in json.loads(line).items()
+                                  if key != "correlation_id"}
+                                 for line in encoded.splitlines()])
         for value in list(ADDRESS["address"].values()) + ["synthetic", "secret-idempotency-fixture"]:
-            self.assertNotIn(value, encoded)
+            self.assertNotIn(value, without_ids)
         for line in encoded.splitlines():
             self.assertEqual(set(json.loads(line)), {"service", "event", "correlation_id", "attempt", "outcome"})
 
