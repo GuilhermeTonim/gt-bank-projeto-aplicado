@@ -1,3 +1,11 @@
+# Sprint 2 — R04, R06, R07 e R05
+
+- Pedidos preservam o payload sintético e podem ser reconciliados após reinício; consulta ao legado precede qualquer reaplicação.
+- Concessão persistida limita recuperações simultâneas; eventos usam o identificador do pedido nos três serviços, sem endereço.
+- Adaptadores traduzem duas versões do legado sem mudar o POST e o GET públicos existentes.
+- Timeout, tentativas e intervalo configuráveis; escrita incerta não recebe retry automático.
+- 20 testes novos, 10 regressões e demonstração reproduzível no CI. A campanha de 50 execuções segue na Sprint 3.
+
 # Histórico
 
 ## Não lançado

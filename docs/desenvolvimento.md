@@ -15,11 +15,11 @@ A importação preserva os arquivos do pacote Sprint 1 v16, inclusive as evidên
 5. Faça commits com mensagens como feat(R04): recuperar pedidos pendentes ou fix(R03): corrigir conflito de chave.
 6. Publique a branch e abra um PR para main, descrevendo problema, comportamento, requisito, validação e limitações.
 7. Aguarde os checks do CI e revise o diff. Corrija falhas na mesma branch. O merge depende da aprovação do responsável pelo projeto.
-8. Depois da integração, registre a entrega e as evidências no Trello e no relatório incremental.
+8. Registre no Trello e no relatório o estado real da entrega. Um PR aberto com testes aprovados deve ser identificado como aguardando revisão e integração; somente depois do merge a alteração pertence à main.
 
 ## Validação automática
 
-O GitHub Actions executa a validação nos PRs para main, nos pushes em main e manualmente. Há dois ambientes, Python 3.10 e 3.12. Cada job confere a sintaxe, lê o contrato OpenAPI, inicia três processos HTTP locais, verifica a demonstração e executa os dez casos de teste existentes. O procedimento não exige bibliotecas de terceiros.
+O GitHub Actions executa a validação nos PRs para main, nos pushes em main e manualmente. Há dois ambientes, Python 3.10 e 3.12. Cada job confere a sintaxe, lê o contrato OpenAPI, inicia três processos HTTP locais, verifica a demonstração e executa os 30 casos das Sprints 1 e 2 e a demonstração de R04–R07. O procedimento não exige bibliotecas de terceiros.
 
 Os registros de cada execução são publicados como artefatos do workflow por 14 dias. Evidências usadas em avaliação acadêmica devem ser preservadas em uma nova pasta da entrega, pois os artefatos do CI expiram. Uma falha de sintaxe, contrato ou experimento interrompe o job.
 

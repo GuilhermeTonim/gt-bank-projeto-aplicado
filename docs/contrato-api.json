@@ -1,9 +1,9 @@
 {
   "openapi": "3.0.3",
   "info": {
-    "title": "GT Bank PoC Sprint 1",
-    "version": "0.1.0",
-    "description": "Ambiente local sintético, sem autenticação de produção. Reenvio idêntico devolve o estado atual."
+    "title": "GT Bank PoC incremental",
+    "version": "0.2.0",
+    "description": "Ambiente local sintético. Reenvio idêntico devolve o estado atual; recuperação explícita consulta o legado antes de reaplicar uma operação."
   },
   "servers": [
     {
@@ -129,6 +129,82 @@
                 }
               }
             }
+          },
+          "404": {
+            "description": "Pedido não encontrado para esse cliente"
+          }
+        }
+      }
+    },
+    "/v1/customers/{customer_id}/address-requests/{request_id}/recover": {
+      "post": {
+        "summary": "Reconciliar pedido persistido com o legado",
+        "description": "Operação explícita da PoC. Consulta o legado antes de qualquer repetição. HTTP 202 não confirma o endereço. Pedidos terminais são devolvidos sem novas chamadas externas. Não há worker automático.",
+        "parameters": [
+          {
+            "name": "customer_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{1,64}$"
+            }
+          },
+          {
+            "name": "request_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "maxProperties": 0
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Legado confirmou a operação",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Result"
+                }
+              }
+            }
+          },
+          "202": {
+            "description": "Resultado ainda pendente ou execução com concessão ativa",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Result"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Endereço rejeitado pelo fornecedor",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Result"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Corpo deve ser um objeto JSON vazio"
           },
           "404": {
             "description": "Pedido não encontrado para esse cliente"
