@@ -19,7 +19,7 @@ A importação preserva os arquivos do pacote Sprint 1 v16, inclusive as evidên
 
 ## Validação automática
 
-O GitHub Actions executa a validação nos PRs para main, nos pushes em main e manualmente. Há dois ambientes, Python 3.10 e 3.12. Cada job confere a sintaxe, lê o contrato OpenAPI, inicia três processos HTTP locais, verifica a demonstração e executa os 30 casos das Sprints 1 e 2 e a demonstração de R04–R07. O procedimento não exige bibliotecas de terceiros.
+O GitHub Actions executa a validação nos PRs para main, nos pushes em main e manualmente. Há dois ambientes, Python 3.10 e 3.12. Cada job confere a sintaxe, lê o contrato OpenAPI, inicia três processos HTTP locais, verifica a demonstração e executa os 30 casos das Sprints 1 e 2, a demonstração de R04–R07, três testes do consolidador, a campanha de cinquenta execuções e a demonstração final. O procedimento não exige bibliotecas de terceiros.
 
 Os registros de cada execução são publicados como artefatos do workflow por 14 dias. Evidências usadas em avaliação acadêmica devem ser preservadas em uma nova pasta da entrega, pois os artefatos do CI expiram. Uma falha de sintaxe, contrato ou experimento interrompe o job.
 

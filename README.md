@@ -8,11 +8,15 @@ Projeto aplicado de Arquitetura de Software e Soluções. A base importada é a 
 python3 scripts/check.py
 ```
 
-O comando executa as demonstrações e os 30 testes HTTP (10 da Sprint 1 e 20 da Sprint 2) em uma cópia temporária. Os registros ficam em artifacts/ci, sem substituir as evidências acadêmicas da entrega importada. O GitHub Actions executa a mesma validação nos PRs e em main.
+O comando executa as demonstrações e os 30 testes HTTP (10 da Sprint 1 e 20 da Sprint 2), os três testes do consolidador, a campanha de 50 execuções e a demonstração final em uma cópia temporária. Os registros ficam em artifacts/ci, sem substituir as evidências acadêmicas da entrega importada. O GitHub Actions executa a mesma validação nos PRs e em main.
 
 ## Sprint 2
 
-R04–R07 acrescentam recuperação explícita de pedidos persistidos, eventos correlacionados sem endereço, adaptadores para duas versões do legado e uma política configurável de espera e tentativas seguras. Consulte [o DAS da Sprint 2](docs/DAS-sprint2.md) para uso, critérios, decisões e limites. Os resultados novos são guardados em artifacts/ci/<execução>/sprint-2. R08–R10 e a campanha final de 50 execuções permanecem na Sprint 3.
+R04–R07 acrescentam recuperação explícita de pedidos persistidos, eventos correlacionados sem endereço, adaptadores para duas versões do legado e uma política configurável de espera e tentativas seguras. Consulte [o DAS da Sprint 2](docs/DAS-sprint2.md) para uso, critérios, decisões e limites. Os resultados novos são guardados em artifacts/ci/<execução>/sprint-2. R08–R10 são desenvolvidos na Sprint 3, com protocolo, campanha e DAS final.
+
+## Sprint 3
+
+Consulte [o DAS final](docs/DAS-final.md) e [o protocolo dos cenários](docs/cenarios-sprint3.md). Os resultados novos ficam em artifacts/ci/<execução>/sprint-3. A demonstração de cinco execuções fica em demonstracao-final e não é somada à campanha de cinquenta. A implementação preserva o comportamento público da Sprint 2.
 
 ## Base acadêmica preservada
 
