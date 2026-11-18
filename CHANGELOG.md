@@ -1,3 +1,11 @@
+## Sprint 3
+
+- R08: cinco cenários HTTP reproduzíveis, com critérios e ambiente novo por execução.
+- R09: campanha H1–H5 × 10, respostas e eventos por repetição, CSV, análise de tempos e manifesto.
+- R10: DAS final e demonstração separada de cinco cenários.
+- CI: mantém 30 regressões, acrescenta testes do consolidador, campanha e demonstração final.
+- Nenhuma alteração no contrato público ou no código funcional da API da Sprint 2.
+
 # Sprint 2 — R04, R06, R07 e R05
 
 - Pedidos preservam o payload sintético e podem ser reconciliados após reinício; consulta ao legado precede qualquer reaplicação.

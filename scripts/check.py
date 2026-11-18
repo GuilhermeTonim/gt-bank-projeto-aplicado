@@ -12,7 +12,8 @@ import tempfile
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "artifacts" / "ci" / datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
 SOURCES = ["gtbank.py", "resilience.py", "test_sprint1.py", "test_sprint2.py",
-           "demo.py", "validar_entrega.py", "demo_sprint2.py"]
+           "demo.py", "validar_entrega.py", "demo_sprint2.py", "campaign_sprint3.py",
+           "test_campaign_sprint3.py", "demo_sprint3.py"]
 
 def main():
     OUTPUT.mkdir(parents=True, exist_ok=False)
@@ -41,7 +42,8 @@ def main():
         shutil.copytree(ROOT / "docs", work / "docs")
         (work / "evidencias").mkdir()
         results = []
-        for script in ("validar_entrega.py", "test_sprint2.py", "demo_sprint2.py"):
+        for script in ("validar_entrega.py", "test_sprint2.py", "demo_sprint2.py",
+                       "test_campaign_sprint3.py", "campaign_sprint3.py", "demo_sprint3.py"):
             result = subprocess.run([sys.executable, script], cwd=work,
                 capture_output=True, text=True, encoding="utf-8", timeout=120)
             results.append(result)
